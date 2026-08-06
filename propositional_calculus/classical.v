@@ -5,7 +5,7 @@ Section ClassicalLogic.
 Variables A B C : Prop.
 
 (* Double negation elimination, from excluded middle *)
-Theorem e71: A \/ ~A -> ~~A->A.
+Theorem nn_elim_from_em: A \/ ~A -> ~~A->A.
 Proof.
 intro P.
 elim P.
@@ -20,7 +20,7 @@ exact Q.
 Qed.
 
 (* Totality of implication, from excluded middle *)
-Theorem e72: A\/~A -> ((A->B) \/ (B->A)).
+Theorem imp_total_from_em: A\/~A -> ((A->B) \/ (B->A)).
 Proof.
 intro P.
 elim P.
@@ -37,7 +37,7 @@ assumption.
 Qed.
 
 (* De Morgan for conjunction, from excluded middle *)
-Theorem e73: (A \/ ~A) -> ~(A /\ B) -> ~A \/ ~B.
+Theorem de_morgan_and_from_em: (A \/ ~A) -> ~(A /\ B) -> ~A \/ ~B.
 Proof.
 intros P Q.
 elim P.
@@ -53,7 +53,7 @@ left.
 assumption.
 Qed.
 (* Double negation elimination, via the classic axiom *)
-Theorem e81: forall A:Prop, ~~A->A.
+Theorem nn_elim: forall A:Prop, ~~A->A.
 Proof.
 intro D.
 elim (classic D).
@@ -65,7 +65,7 @@ assumption. assumption.
 Qed.
 
 (* Totality of implication, via the classic axiom *)
-Theorem e82: forall A B:Prop, (A->B)\/(B ->A).
+Theorem imp_total: forall A B:Prop, (A->B)\/(B ->A).
 Proof.
 intros D E.
 elim (classic D).
@@ -74,7 +74,7 @@ intro P. left. intro Q. absurd D. assumption. assumption.
 Qed.
 
 (* De Morgan for conjunction, via the classic axiom *)
-Theorem e83: forall A B:Prop, ~(A/\B)-> ~A \/ ~B.
+Theorem de_morgan_and: forall A B:Prop, ~(A/\B)-> ~A \/ ~B.
 Proof.
 intros D E.
 elim (classic D).
@@ -92,7 +92,7 @@ End ClassicalLogic.
 Section ExcludedMiddleDisjunction.
 Variables P R : Prop.
 
-Lemma L1 :  (P -> R) \/ (R -> P).
+Lemma em_disjunction :  (P -> R) \/ (R -> P).
 Proof.
 elim (classic P);
 intro H.

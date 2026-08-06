@@ -17,33 +17,33 @@ End MirrorImage.
 Section CompleteTreeLeafCount.
 
 (* Height-indexed complete trees *)
-Inductive ACom {A: Set}: nat -> Set :=
-  acom_leaf: A -> ACom 0
-| acom_node: forall n: nat, A -> ACom n -> ACom n -> ACom (S n).
+Inductive CompleteTree {A: Set}: nat -> Set :=
+  ctree_leaf: A -> CompleteTree 0
+| ctree_node: forall n: nat, A -> CompleteTree n -> CompleteTree n -> CompleteTree (S n).
 
 (* Counting leaves *)
-Fixpoint h {A: Set}(n: nat)(t: @ACom A n): nat :=
+Fixpoint h {A: Set}(n: nat)(t: @CompleteTree A n): nat :=
 match t with
-  acom_leaf _ => S O
-| acom_node m _ l r => sum (h m l) (h m r)
+  ctree_leaf _ => S O
+| ctree_node m _ l r => sum (h m l) (h m r)
 end.
 
 (* A complete tree of height n has 2^n leaves *)
-Axiom potO : forall n : nat, pot (S n) 0 = 1.
-Axiom potS : forall m: nat, pot 2 (S m) = sum (pot 2 m) (pot 2 m).
-Lemma LACom (A: Set): forall n: nat, forall t: ACom n, @h A n t = pot 2 n.
+Axiom pow_0 : forall n : nat, pot (S n) 0 = 1.
+Axiom pow_succ_double : forall m: nat, pot 2 (S m) = sum (pot 2 m) (pot 2 m).
+Lemma leaf_count_is_pow2 (A: Set): forall n: nat, forall t: CompleteTree n, @h A n t = pot 2 n.
 Proof.
 intros n t.
 elim t. simpl. auto.
 intros m a l H r I.
-rewrite potS.
+rewrite pow_succ_double.
 simpl. auto.
 Qed.
 
 End CompleteTreeLeafCount.
 Section LongestPath.
 
-(* Lemas y definiciones auxiliares *)
+(* auxiliary lemmas and definitions *)
 Fixpoint max_nat (n m:nat): nat :=
 match n with
   O => m
@@ -52,13 +52,13 @@ match n with
   | S q => S (max_nat p q)
   end
 end.
-Lemma LMax1: forall n m: nat, leBool n m = true -> m = max_nat m n.
+Lemma max_nat_left: forall n m: nat, leBool n m = true -> m = max_nat m n.
 Proof.
 induction n; destruct m; simpl; auto.
 intro H.
 absurd (false = true); auto.
 Qed.
-Lemma LMax2: forall n m: nat, leBool n m = false -> n = max_nat m n.
+Lemma max_nat_right: forall n m: nat, leBool n m = false -> n = max_nat m n.
 Proof.
 induction n; destruct m; simpl; auto.
 intro H.
@@ -66,22 +66,22 @@ absurd (false = true); auto.
 Qed.
 
 (* Height-indexed binary trees *)
-Inductive AB {A: Set}: nat -> Set :=
-  AB_empty: AB 0
-| AB_node: forall n m: nat, A -> AB n -> AB m -> AB (S (max_nat n m)).
+Inductive HeightTree {A: Set}: nat -> Set :=
+  htree_empty: HeightTree 0
+| htree_node: forall n m: nat, A -> HeightTree n -> HeightTree m -> HeightTree (S (max_nat n m)).
 
 (* The leftmost longest path *)
-Fixpoint camino {A: Set}(n: nat)(t: @AB A n): list A :=
+Fixpoint path {A: Set}(n: nat)(t: @HeightTree A n): list A :=
 match t with
-  AB_empty => (nil A)
-| AB_node n m a l r => cons A a (match leBool m n with
-    true => camino n l
-  | false => camino m r
+  htree_empty => (nil A)
+| htree_node n m a l r => cons A a (match leBool m n with
+    true => path n l
+  | false => path m r
   end)
 end.
 
 (* That path has length n *)
-Lemma LAB (A: Set): forall n: nat, forall t: AB n, length A (@camino A n t) = n.
+Lemma path_length (A: Set): forall n: nat, forall t: HeightTree n, length A (@path A n t) = n.
 Proof.
 intros n t; elim t.
 simpl; auto.
@@ -89,9 +89,9 @@ intros m p a l H r I.
 simpl.
 case_eq (leBool p m); intro J.
 rewrite H.
-elim (LMax1 p m); auto.
+elim (max_nat_left p m); auto.
 rewrite I.
-elim (LMax2 p m); auto.
+elim (max_nat_right p m); auto.
 Qed.
 
 End LongestPath.

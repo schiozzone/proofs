@@ -46,19 +46,19 @@ Qed.
 End OrderDecidability.
 Section EuclideanDivision.
 
-Definition spec_res_nat_div_mod (a b:nat)(qr:nat*nat) :=
+Definition div_mod_spec (a b:nat)(qr:nat*nat) :=
   match qr with
     (q,r) => (a = b*q + r) /\ r < b
   end.
 
-Definition nat_div_mod:
- forall a b:nat, not(b=0) -> {qr:nat*nat | spec_res_nat_div_mod a b qr}.
+Definition div_mod:
+ forall a b:nat, not(b=0) -> {qr:nat*nat | div_mod_spec a b qr}.
 Proof.
 intros a b H.
 induction a.
-exists (0,0); unfold spec_res_nat_div_mod; lia.
+exists (0,0); unfold div_mod_spec; lia.
 elim IHa.
-unfold spec_res_nat_div_mod.
+unfold div_mod_spec.
 intros qr I.
 destruct qr as [q r].
 elim (lt_dec r (pred b)); intro J.
@@ -67,7 +67,7 @@ exists (S q, 0); lia.
 Qed.
 
 (* Extraction Language Haskell. *)
-(* Extraction "natdivmod" nat_div_mod. *)
+(* Extraction "natdivmod" div_mod. *)
 (*
 module Natdivmod where
 
@@ -137,8 +137,8 @@ lt_dec :: Nat -> Nat -> Prelude.Bool
 lt_dec n m =
   le_dec (S n) m
 
-nat_div_mod :: Nat -> Nat -> ((,) Nat Nat)
-nat_div_mod a b =
+div_mod :: Nat -> Nat -> ((,) Nat Nat)
+div_mod a b =
   nat_rec ((,) O O) (\_ iHa ->
     sig_rec (\qr _ ->
       case qr of {

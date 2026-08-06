@@ -76,47 +76,47 @@ end.
 End NaturalNumberLists.
 Section LengthAndAppendLaws.
 
-Lemma L1: forall (A: Set)(l: list A), append A l (nil A) = l.
+Lemma append_nil_r: forall (A: Set)(l: list A), append A l (nil A) = l.
 Proof.
 intros; elim l; auto.
 intros x li H; simpl; rewrite H; auto.
 Qed.
 
-Lemma L2: forall (A: Set)(l: list A)(a: A), ~(cons A a l) = nil A.
+Lemma cons_neq_nil: forall (A: Set)(l: list A)(a: A), ~(cons A a l) = nil A.
 Proof.
 intros; simplify_eq.
 Qed.
 
-Lemma L3: forall (A: Set)(l m: list A)(a: A), cons A a (append A l m) = append A (cons A a l) m.
+Lemma cons_append: forall (A: Set)(l m: list A)(a: A), cons A a (append A l m) = append A (cons A a l) m.
 Proof.
 intros; simpl; auto.
 Qed.
 
-Lemma L4: forall (A: Set)(l m: list A), length A (append A l m) = sum (length A l) (length A m).
+Lemma length_append: forall (A: Set)(l m: list A), length A (append A l m) = sum (length A l) (length A m).
 Proof.
 intros; elim l; try intros x s H; simpl; auto.
 Qed.
 
-Lemma L5: forall (A: Set)(l: list A), length A (reverse A l) = length A l.
+Lemma length_reverse: forall (A: Set)(l: list A), length A (reverse A l) = length A l.
 Proof.
 intros; elim l; auto.
 intros x s H.
-simpl. rewrite L4. rewrite H. simpl. 
-rewrite SumS.
-elim (SumO (S (length A s))). auto.
+simpl. rewrite length_append. rewrite H. simpl. 
+rewrite sum_succ_r.
+elim (sum_0 (S (length A s))). auto.
 Qed.
 
 End LengthAndAppendLaws.
 Section MapFilterAppendLaws.
 
-Lemma L7: forall (A B: Set)(l m: list A)(f: A -> B),
+Lemma map_append: forall (A B: Set)(l m: list A)(f: A -> B),
   map A B f (append A l m) = append B (map A B f l) (map A B f m).
 Proof.
 intros; elim l; simpl; auto.
 intros x s H; rewrite H; auto.
 Qed.
 
-Lemma L8: forall (A: Set)(l m: list A)(P: A -> bool),
+Lemma filter_append: forall (A: Set)(l m: list A)(P: A -> bool),
   filter A P (append A l m) = append A (filter A P l) (filter A P m).
 Proof.
 intros; elim l; auto.
@@ -124,7 +124,7 @@ intros x s H. simpl.
 case (P x); simpl; rewrite H; auto.
 Qed.
 
-Lemma L9: forall (A: Set)(l: list A)(P: A -> bool),
+Lemma filter_idempotent: forall (A: Set)(l: list A)(P: A -> bool),
   filter A P (filter A P l) = filter A P l.
 Proof.
 intros; elim l; auto.
@@ -133,7 +133,7 @@ case_eq (P x); intro; auto.
 simpl. rewrite H0. rewrite H. auto.
 Qed.
 
-Lemma L10: forall (A: Set)(l m n: list A),
+Lemma append_assoc: forall (A: Set)(l m n: list A),
   append A l (append A m n) = append A (append A l m) n.
 Proof.
 intros; elim l; auto.
@@ -152,7 +152,7 @@ match l with
   end
 end.
 
-Lemma FusionFilterMap: forall (A B: Set)(P: B -> bool)(f: A -> B)(l: list A),
+Lemma filter_map_fusion: forall (A B: Set)(P: B -> bool)(f: A -> B)(l: list A),
   filter B P (map A B f l) = filterMap A B P f l.
 Proof.
 intros; elim l; auto.
@@ -162,22 +162,22 @@ Qed.
 End FilterMapFusion.
 Section SuffixRelation.
 
-Inductive posfijo (A:Set): list A -> list A -> Prop :=
-  nil_post: forall l: list A, posfijo A l l
-| oth_post: forall l s: list A, forall a: A,
-    posfijo A l s -> posfijo A l (cons A a s).
+Inductive suffix (A:Set): list A -> list A -> Prop :=
+  suffix_refl: forall l: list A, suffix A l l
+| suffix_cons: forall l s: list A, forall a: A,
+    suffix A l s -> suffix A l (cons A a s).
 
-(* Uso +++ porque ++ ya existe *)
+(* using +++ because ++ already exists *)
 Notation  "l +++ s" := (append _ l s) (at level 50). 
-Notation  "l << s" := (posfijo _ l s) (at level 50). 
+Notation  "l << s" := (suffix _ l s) (at level 50). 
 
-Lemma LPosfijo1: forall (A: Set)(l1 l2 l3: list A), l2 = l3 +++ l1 -> l1 << l2.
+Lemma suffix_of_append: forall (A: Set)(l1 l2 l3: list A), l2 = l3 +++ l1 -> l1 << l2.
 Proof.
 intros A l1 l2 l3 H; rewrite H; clear H;
-induction l3; simpl; [apply nil_post | apply oth_post]; auto.
+induction l3; simpl; [apply suffix_refl | apply suffix_cons]; auto.
 Qed.
 
-Lemma LPosfijo2: forall (A: Set)(l1 l2: list A), l1 << l2 -> exists (l3: list A), l2 = l3 +++ l1.
+Lemma suffix_exists_prefix: forall (A: Set)(l1 l2: list A), l1 << l2 -> exists (l3: list A), l2 = l3 +++ l1.
 Proof.
 intros A l1 l2 H.
 elim H.
@@ -189,34 +189,34 @@ rewrite K.
 auto.
 Qed.
 
-Lemma LPosfijo3: forall (A: Set)(l1 l2: list A), l2 << (l1 +++ l2).
+Lemma suffix_append_right: forall (A: Set)(l1 l2: list A), l2 << (l1 +++ l2).
 Proof.
 intros A l1 l2.
-elim l1. simpl. apply nil_post.
-intros x l. apply oth_post.
+elim l1. simpl. apply suffix_refl.
+intros x l. apply suffix_cons.
 Qed.
 
-Fixpoint ultimo (A: Set)(l: list A){struct l}: list A :=
+Fixpoint last (A: Set)(l: list A){struct l}: list A :=
 match l with
   nil _ => nil A
 | cons _ _ t => match t with
     nil _ => l
-  | cons _ _ _ => ultimo A t
+  | cons _ _ _ => last A t
   end
 end.
 
-Lemma LPosfijo4: forall (A: Set)(l: list A), (ultimo A l) << l.
+Lemma last_is_suffix: forall (A: Set)(l: list A), (last A l) << l.
 Proof.
 intros A l. elim l.
-(* Caso: l vacia *)
-simpl. apply nil_post.
+(* case: l empty *)
+simpl. apply suffix_refl.
 intros x s H.
 destruct s.
-(* Caso: l tiene 1 elemento *)
-simpl. apply nil_post.
-(* Caso: l tiene 2 o más elementos *)
-cut (ultimo A (cons A x (cons A a s)) = ultimo A (cons A a s)).
-intro I. rewrite I. apply oth_post. auto.
+(* case: l has one element *)
+simpl. apply suffix_refl.
+(* case: l has two or more elements *)
+cut (last A (cons A x (cons A a s)) = last A (cons A a s)).
+intro I. rewrite I. apply suffix_cons. auto.
 (* cut *)
 simpl. auto.
 Qed.

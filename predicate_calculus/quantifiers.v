@@ -8,13 +8,13 @@ Variable A B: U -> Prop.
 Variable P Q: Prop.
 Variable R S: U -> U -> Prop.
 
-Theorem e11 : (forall x:U, A(x)) -> forall y:U, A(y).
+Theorem forall_rename : (forall x:U, A(x)) -> forall y:U, A(y).
 Proof.
 intro H.
 apply H.  
 Qed.
 
-Theorem e12 : (forall x y:U, (R x y)) -> forall x y:U, (R y x).
+Theorem forall_swap_relation : (forall x y:U, (R x y)) -> forall x y:U, (R y x).
 Proof.
 intro H.
 intro z.
@@ -23,7 +23,7 @@ apply H.
 Qed.
 
 
-Theorem e13 : (forall x: U, ((A x)->(B x)))
+Theorem forall_imp_elim : (forall x: U, ((A x)->(B x)))
                         -> (forall y:U, (A y))
                           -> (forall z:U, (B z)).
 Proof.
@@ -46,7 +46,7 @@ Variable P Q: Prop.
 Variable R S: U -> U -> Prop.
 
 
-Theorem e21 : (forall x:U, ((A x)-> ~(forall x:U, ~ (A x)))).
+Theorem forall_not_all_not : (forall x:U, ((A x)-> ~(forall x:U, ~ (A x)))).
 Proof.
 intro x.
 intro H.
@@ -56,14 +56,14 @@ apply I.
 apply H.
 Qed.
 
-Theorem e22 : (forall x y:U, ((R x y)))-> (forall x:U, (R x x)).
+Theorem forall_pair_diag : (forall x y:U, ((R x y)))-> (forall x:U, (R x x)).
 Proof.
 intro H.
 intro x.
 apply H.
 Qed.
 
-Theorem e23 : (forall x:U, ((P -> (A x))))
+Theorem imp_forall_swap : (forall x:U, ((P -> (A x))))
                         -> (P -> (forall x: U, (A x))).
 Proof.
 intros H I.
@@ -73,7 +73,7 @@ apply I.
 Qed.
 
 
-Theorem e24 : (forall x:U, ((A x) /\ (B x)))
+Theorem forall_and_right : (forall x:U, ((A x) /\ (B x)))
                         -> (forall x:U, (A x))
                           -> (forall x:U, (B x)).
 Proof.
@@ -83,7 +83,7 @@ apply H.
 Qed.
 
 
-Theorem e25 : (forall x:U, (A x)) \/ (forall x:U, (B x)) -> 
+Theorem forall_or_not_and_not : (forall x:U, (A x)) \/ (forall x:U, (B x)) -> 
                       forall x:U, ~(~(A x) /\ ~(B x)).
 Proof.
 intro H.
@@ -109,21 +109,21 @@ Variable A B : U -> Prop.
 Variable P Q : Prop.
 Variable R S : U -> U -> Prop.
 
-Definition H1 := forall x:U, (R x x).
-Definition H2 := forall x y z:U, (R x y) /\ (R x z) -> (R y z).
+Definition Refl_hyp := forall x:U, (R x x).
+Definition Euclid_hyp := forall x y z:U, (R x y) /\ (R x z) -> (R y z).
 
-Definition Reflexiva := forall x:U, (R x x).
-Definition Simetrica := forall x y:U, (R x y) -> (R y x).
-Definition Transitiva := forall x y z:U, (R x y) /\ (R y z) -> (R x z).
+Definition Reflexive := forall x:U, (R x x).
+Definition Symmetric := forall x y:U, (R x y) -> (R y x).
+Definition Transitive := forall x y z:U, (R x y) /\ (R y z) -> (R x z).
 
-Theorem e231: H1 /\ H2 -> Reflexiva /\ Simetrica /\ Transitiva.
+Theorem euclidean_is_equivalence: Refl_hyp /\ Euclid_hyp -> Reflexive /\ Symmetric /\ Transitive.
 Proof.
 intro H.
 split.
 apply H.
 
 split. elim H.
-unfold H1. unfold H2. unfold Simetrica.
+unfold Refl_hyp. unfold Euclid_hyp. unfold Symmetric.
 intros I J.
 intros z y.
 intro K.
@@ -131,7 +131,7 @@ apply (J z).
 split. apply K. apply I.
 
 elim H.
-unfold H1. unfold H2. unfold Transitiva.
+unfold Refl_hyp. unfold Euclid_hyp. unfold Transitive.
 intros I J.
 intros y x z.
 intro K.
@@ -142,13 +142,13 @@ apply L. apply I.
 apply K.
 Qed.
 
-Definition Irreflexiva := forall x:U, ~(R x x).
-Definition Asimetrica := forall x y:U, (R x y) -> ~(R y x).
+Definition Irreflexive := forall x:U, ~(R x x).
+Definition Asymmetric := forall x y:U, (R x y) -> ~(R y x).
  
-Lemma e232 : Asimetrica -> Irreflexiva.
+Lemma asymmetric_is_irreflexive : Asymmetric -> Irreflexive.
 Proof.
-unfold Asimetrica.
-unfold Irreflexiva.
+unfold Asymmetric.
+unfold Irreflexive.
 intro H.
 intro x.
 intro I.
@@ -168,7 +168,7 @@ Variable U : Set.
 Variable A B : U->Prop.
 Variable R : U->U->Prop.
 
-Theorem e41: (exists x:U, exists y:U, (R x y)) -> 
+Theorem exists_swap: (exists x:U, exists y:U, (R x y)) -> 
                 exists y:U, exists x:U, (R x y).
 Proof.
 intro H.
@@ -183,7 +183,7 @@ exists x.
 apply J.
 Qed.
 
-Theorem e42: (forall x:U, A(x)) -> 
+Theorem forall_not_exists_not: (forall x:U, A(x)) -> 
                 ~ exists x:U, ~ A(x).
 Proof.
 intro H.
@@ -195,7 +195,7 @@ absurd (A x).
 apply J. apply H.
 Qed.
 
-Theorem e43: (exists x:U, ~(A x)) -> 
+Theorem exists_not_not_forall: (exists x:U, ~(A x)) -> 
                 ~(forall x:U, (A x)).
 Proof.
 intros H I. elim H. intros x J.
@@ -204,7 +204,7 @@ apply J.
 apply I.
 Qed.
 
-Theorem e44: (forall x:U, ((A x) /\ (B x)))
+Theorem forall_and_split: (forall x:U, ((A x) /\ (B x)))
                 -> (forall x:U, (A x)) /\ (forall x:U, (B x)).
 Proof.
 intro H.
@@ -215,7 +215,7 @@ intro x.
 apply H.
 Qed.
 
-Theorem e45: (exists x:U, (A x \/ B x))->
+Theorem exists_or_split: (exists x:U, (A x \/ B x))->
                 (exists x:U, A x) \/ (exists x:U, B x).
 Proof.
 intro H.
@@ -227,7 +227,7 @@ intro J. left. exists x. apply J.
 intro J. right. exists x. apply J.
 Qed.
 
-Theorem e46: (forall x:U, A x) \/ (forall y:U, B y) 
+Theorem forall_or_pointwise: (forall x:U, A x) \/ (forall y:U, B y) 
                 -> forall z:U, A z \/ B z.
 Proof.
 intros H x.
@@ -252,14 +252,14 @@ Variable odd even : nat -> Prop.
 Variable P Q      : nat -> Prop.
 Variable f        : nat -> nat.
 
-Theorem e51: forall x:nat, exists y:nat, (P(x)->P(y)).
+Theorem exists_imp_self: forall x:nat, exists y:nat, (P(x)->P(y)).
 Proof.
 intro x.
 exists x.
 intro H. apply H.
 Qed.
 
-Theorem e52: exists x:nat, (P x)
+Theorem exists_imp_chain: exists x:nat, (P x)
                             -> (forall y:nat, (P y)->(Q y))
                                -> (exists z:nat, (Q z)).
 Proof.
@@ -271,7 +271,7 @@ apply H.
 Qed.
 
 
-Theorem e53: even(a) -> (forall x:nat, (even(x)->odd (S(x)))) -> exists y: nat, odd(y).
+Theorem exists_odd_succ: even(a) -> (forall x:nat, (even(x)->odd (S(x)))) -> exists y: nat, odd(y).
 Proof.
 intros H I.
 exists (S a).
@@ -280,7 +280,7 @@ apply H.
 Qed.
 
 
-Theorem e54: (forall x:nat, P(x) /\ odd(x) ->even(f(x)))
+Theorem exists_even_image: (forall x:nat, P(x) /\ odd(x) ->even(f(x)))
                             -> (forall x:nat, even(x)->odd(S(x)))
                             -> even(a)
                             -> P(S(a))
@@ -312,14 +312,14 @@ Axiom le_S: forall n m:nat, (le n m) -> (le n (S m)).
 Axiom monoticity: forall n m:nat, (le n m) -> (le (f n) (f m)).
 
 
-Lemma le_x_Sx: forall x:nat, (le x (S x)).
+Lemma le_succ: forall x:nat, (le x (S x)).
 Proof.
 intro x.
 apply le_S.
 apply le_n.
 Qed.
 
-Lemma le_x_SSx: forall x:nat, (le x (S (S x))).
+Lemma le_succ_succ: forall x:nat, (le x (S (S x))).
 Proof.
 intro x.
 apply le_S.
@@ -327,7 +327,7 @@ apply le_S.
 apply le_n.
 Qed.
 
-Theorem T1: forall a:nat, exists b:nat, (le (f a) b).
+Theorem exists_upper_bound: forall a:nat, exists b:nat, (le (f a) b).
 Proof.
 intro a.
 exists (S (S (S (S (S (f a)))))).
@@ -345,18 +345,18 @@ Section TacticalProofs.
 Variable U   : Set.
 Variable A B : U -> Prop.
 
-Theorem e71: (forall x:U, ((A x) /\ (B x)))
+Theorem forall_and_split_short: (forall x:U, ((A x) /\ (B x)))
                        -> (forall x:U, (A x)) /\ (forall x:U, (B x)).
 Proof.
 intro H; split; intro x; apply H.
 Qed.
 
-Theorem e72: (exists x:U, (A x \/ B x))->(exists x:U, A x )\/(exists x:U, B x).
+Theorem exists_or_split_short: (exists x:U, (A x \/ B x))->(exists x:U, A x )\/(exists x:U, B x).
 Proof.
 intro H; elim H; intros x I; elim I; intro J; [left | right]; exists x; apply J.
 Qed.
 
-Theorem e73: (forall x:U, A x) \/ (forall y:U, B y) -> forall z:U, A z \/ B z.
+Theorem forall_or_pointwise_short: (forall x:U, A x) \/ (forall y:U, B y) -> forall z:U, A z \/ B z.
 Proof.
 intros H x; elim H; intro I; [left | right]; apply I.
 Qed.
@@ -370,7 +370,7 @@ Variables U : Set.
 Variables T V : U -> Prop.
 Variables R : U -> U -> Prop.
 
-Theorem e81: (exists y : U, forall x : U, R x y) -> forall x : U, exists y : U, R x y.
+Theorem exists_forall_to_forall_exists: (exists y : U, forall x : U, R x y) -> forall x : U, exists y : U, R x y.
 Proof.
 intros H x.
 elim H.
@@ -379,7 +379,7 @@ exists y.
 apply I.
 Qed.
 
-Theorem e82:
+Theorem inhabited_or_split:
   (exists x:U, True) /\ (forall x:U, (T x) \/ (V x))
     -> (exists z:U, (T z)) \/ (exists w:U, (V w)).
 Proof.
@@ -401,7 +401,7 @@ Se puede usar una variable en U en su lugar.
 
 Variables a : U.
 
-Theorem e83:
+Theorem or_split_from_witness:
   (forall x:U, (T x) \/ (V x))
     -> (exists z:U, (T z)) \/ (exists w:U, (V w)).
 Proof.
@@ -451,7 +451,7 @@ Section QuantifierAlternation.
 Variable C : Set.
 Variables T U : C -> C -> Prop.
 
-Lemma L3: (exists x1:C, forall x2:C, U x1 x2 -> ~T x1 x2) ->
+Lemma exists_avoiding_witness: (exists x1:C, forall x2:C, U x1 x2 -> ~T x1 x2) ->
 forall x3:C, exists x4:C, T x4 x3 -> ~U x4 x3.
 Proof.
 intros H x.

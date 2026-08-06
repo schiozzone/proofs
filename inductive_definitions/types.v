@@ -25,8 +25,8 @@ Inductive leq: nat -> nat -> Prop :=
 
 (* Equality of lists, lifted from equality of elements *)
 Inductive eq_list (A:Set): list A -> list A -> Prop :=
-  nils: eq_list A (nil A) (nil A)
-| other: forall x y:A, forall a b:list A,
+  eq_list_nil: eq_list A (nil A) (nil A)
+| eq_list_cons: forall x y:A, forall a b:list A,
     (x = y) /\ (eq_list A a b) ->
     eq_list A (cons A x a) (cons A y b).
 
@@ -46,18 +46,18 @@ Inductive mirror (A:Set): bintree A -> bintree A -> Prop :=
   mirror A (tree A a x1 y1) (tree A a y2 x2).
 
 (* Structural isomorphism of binary trees *)
-Inductive isomorfo (A:Set): bintree A -> bintree A -> Prop :=
-  isomorfo_leaf: forall a b:A, isomorfo A (leaf A a) (leaf A b)
-| isomorfo_tree: forall a b:A, forall x1 x2 y1 y2:bintree A,
-  (isomorfo A x1 x2) /\ (isomorfo A y1 y2) ->
-  isomorfo A (tree A a x1 y1) (tree A b x2 y2).
+Inductive isomorphic (A:Set): bintree A -> bintree A -> Prop :=
+  isomorphic_leaf: forall a b:A, isomorphic A (leaf A a) (leaf A b)
+| isomorphic_tree: forall a b:A, forall x1 x2 y1 y2:bintree A,
+  (isomorphic A x1 x2) /\ (isomorphic A y1 y2) ->
+  isomorphic A (tree A a x1 y1) (tree A b x2 y2).
 
 (* General finitary trees, defined mutually with forests *)
 Inductive Gtree (A B:Set): Set :=
-  hoja: A -> Gtree A B
-| nodo: B -> foresta A B -> Gtree A B
-with foresta (A B:Set): Set :=
-  vacia: foresta A B
-| agregar: foresta A B -> Gtree A B -> foresta A B.
+  gleaf: A -> Gtree A B
+| gnode: B -> forest A B -> Gtree A B
+with forest (A B:Set): Set :=
+  fnil: forest A B
+| fcons: forest A B -> Gtree A B -> forest A B.
 
 End InductiveTypes.

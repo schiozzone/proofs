@@ -70,47 +70,47 @@ End ArithmeticFunctions.
 Section BooleanLaws.
 
 (* Associativity and commutativity *)
-Lemma LAndAsoc: forall a b c: bool, And (And a b) c = And a (And b c).
+Lemma And_assoc: forall a b c: bool, And (And a b) c = And a (And b c).
 Proof.
 destruct a; destruct b; destruct c;
 compute; reflexivity.
 Qed.
 
-Lemma LAndConm: forall a b: bool, And a b = And b a.
+Lemma And_comm: forall a b: bool, And a b = And b a.
 Proof.
 destruct a; destruct b;
 compute; reflexivity.
 Qed.
 
-Lemma LOrAsoc: forall a b c: bool, Or (Or a b) c = Or a (Or b c).
+Lemma Or_assoc: forall a b c: bool, Or (Or a b) c = Or a (Or b c).
 Proof.
 destruct a; destruct b; destruct c;
 compute; reflexivity.
 Qed.
 
-Lemma LorConm: forall a b: bool, Or a b = Or b a.
+Lemma Or_comm: forall a b: bool, Or a b = Or b a.
 Proof.
 destruct a; destruct b;
 compute; reflexivity.
 Qed.
 
 (* Characterisation of And *)
-Lemma LAnd: forall a b: bool, And a b = true <-> a = true /\ b = true.
+Lemma And_true_iff: forall a b: bool, And a b = true <-> a = true /\ b = true.
 Proof.
-(* Genera los cuatro casos posibles *)
+(* generates the four possible cases *)
 destruct a; destruct b; simpl;
-(* Parte los <-> en dos goals cada uno *)
+(* splits each <-> into two goals *)
 unfold iff; split;
-(* Prueba 5 casos *)
+(* proves 5 cases *)
 intro H; auto;
 (*intro H; try rewrite <- H; repeat split;*)
-(* Prueba los otros 3 *)
+(* proves the other 3 *)
 elim H; auto.
 (*elim H; intros I J; try rewrite <- I; try rewrite <- J; reflexivity.*)
 Qed.
 
 (* Characterisation of Or, false case *)
-Lemma LOr1: forall a b: bool, Or a b = false <-> a = false /\ b = false.
+Lemma Or_false_iff: forall a b: bool, Or a b = false <-> a = false /\ b = false.
 Proof.
 intros a b; compute; case a; split; intro H; try split.
 assumption.
@@ -122,7 +122,7 @@ elim H; intros I K; assumption.
 Qed.
 
 (* Characterisation of Or, true case *)
-Lemma LOr2: forall a b: bool, Or a b = true <-> a = true \/ b = true.
+Lemma Or_true_iff: forall a b: bool, Or a b = true <-> a = true \/ b = true.
 Proof.
 intros a b; compute; case a; split; intro H.
 left; reflexivity.
@@ -134,7 +134,7 @@ assumption.
 Qed.
 
 (* Characterisation of Xor *)
-Lemma LXor: forall a b: bool, Xor a b = true <-> a <> b.
+Lemma Xor_true_iff: forall a b: bool, Xor a b = true <-> a <> b.
 Proof.
 intros a b; compute; case a; split.
 case b; intros; absurd (false = true); auto.
@@ -144,7 +144,7 @@ case b; intros; auto; absurd (false = false); auto.
 Qed.
 
 (* Involutivity of Not *)
-Lemma LNot: forall b: bool, Not (Not b) = b.
+Lemma Not_involutive: forall b: bool, Not (Not b) = b.
 Proof.
 intro b; compute; case b; auto.
 Qed.
@@ -152,7 +152,7 @@ Qed.
 End BooleanLaws.
 Section AdditionLaws.
 
-Lemma SumO: forall n: nat, sum n 0 = n /\ sum 0 n = n.
+Lemma sum_0: forall n: nat, sum n 0 = n /\ sum 0 n = n.
 Proof.
 intro n; elim n.
 compute; auto.
@@ -160,24 +160,24 @@ intros m H; elim H; intros I J.
 simpl; auto.
 Qed.
 
-Lemma SumS: forall n m: nat, sum n (S m) = sum (S n) m.
+Lemma sum_succ_r: forall n m: nat, sum n (S m) = sum (S n) m.
 Proof.
 intros n m; elim n.
 simpl; auto.
 simpl; intros p H; auto.
 Qed.
 
-Lemma SumAsoc: forall n m p: nat, sum n (sum m p) = sum (sum n m) p.
+Lemma sum_assoc: forall n m p: nat, sum n (sum m p) = sum (sum n m) p.
 Proof.
 intros n m p; elim n; simpl; auto.
 Qed.
 
-Lemma SumConm: forall n m: nat, sum n m = sum m n.
+Lemma sum_comm: forall n m: nat, sum n m = sum m n.
 Proof.
 intros n m; elim n.
 simpl; auto.
 intros p H.
-rewrite SumS.
+rewrite sum_succ_r.
 simpl.
 auto.
 Qed.

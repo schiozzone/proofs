@@ -2,21 +2,21 @@ Section MinimalLogic.
 Variables A B C : Prop.
 
 (* Identity: the I combinator *)
-Theorem e11: A->A.
+Theorem imp_id: A->A.
 Proof.
 intro.
 assumption.
 Qed.
 
 (* Constant: the K combinator *)
-Theorem e12: A->B->A.
+Theorem imp_const: A->B->A.
 Proof.
 intros.
 assumption.
 Qed.
 
 (* Distribution: the S combinator *)
-Theorem e13: (A->(B->C))->(A->B)->(A->C).
+Theorem imp_distr: (A->(B->C))->(A->B)->(A->C).
 Proof.
 intros P Q R.
 apply P.
@@ -26,7 +26,7 @@ assumption.
 Qed.
 
 (* Transitivity of implication *)
-Theorem e21: (A->B)->(B->C)->A->C.
+Theorem imp_trans: (A->B)->(B->C)->A->C.
 Proof.
 intros P Q R.
 apply Q.
@@ -35,7 +35,7 @@ assumption.
 Qed.
 
 (* Exchange of antecedents *)
-Theorem e22: (A->B->C)->B->A->C.
+Theorem imp_exchange: (A->B->C)->B->A->C.
 Proof.
 intros P Q R.
 apply P.
@@ -44,27 +44,27 @@ assumption.
 Qed.
 
 (* Two distinct proofs of A -> A -> A *)
-Theorem e31_1: A->A->A.
+Theorem imp_diag: A->A->A.
 Proof.
 intros.
 assumption.
 Qed.
 
-Theorem e31_2: A->A->A.
+Theorem imp_diag_alt: A->A->A.
 Proof.
 intro P.
-exact e11.
+exact imp_id.
 Qed.
 
-(* Two distinct proofs, the second reusing the identity lemma *)
-Theorem e32_1: (A->B->C)->A->(A->C)->B->C.
+(* Two distinct proofs: the first via A -> C, the second via ternary implication *)
+Theorem imp_shortcut: (A->B->C)->A->(A->C)->B->C.
 Proof.
 intros P Q R S.
 apply R.
 assumption.
 Qed.
 
-Theorem e32_2: (A->B->C)->A->(A->C)->B->C.
+Theorem imp_shortcut_alt: (A->B->C)->A->(A->C)->B->C.
 Proof.
 intros P Q R.
 apply P.

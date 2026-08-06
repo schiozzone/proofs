@@ -1,31 +1,31 @@
 Section InhabitingSimpleTypes.
 Variable A B C: Set.
 
-Definition term1_1 : (A->A->A)->A->A := 
+Definition ignore_op : (A->A->A)->A->A := 
   fun (x:A->A->A)(y:A) => y.
-Check term1_1.
+Check ignore_op.
 
-Lemma term1_1_tauto: (A->A->A)->A->A.
+Lemma ignore_op_tauto: (A->A->A)->A->A.
 Proof.
   tauto.
 Qed. 
 
-Lemma term1_1_exact: (A->A->A)->A->A.
+Lemma ignore_op_exact: (A->A->A)->A->A.
 Proof.
   exact (fun (x:A->A->A)(y:A) => y).
 Qed.
 
-Definition term1_2 : (A->B)->(B->C)->A->B->C :=
+Definition compose_ignoring_last : (A->B)->(B->C)->A->B->C :=
   fun (f:A->B)(g:B->C)(x:A)(y:B) => (g (f x)).
-Check term1_2.
+Check compose_ignoring_last.
 
-Definition term1_3 : (A->B)->(A->B->C)->A->C :=
+Definition apply_with_derived : (A->B)->(A->B->C)->A->C :=
   fun (f:A->B)(g:A->B->C)(x:A) => (g x (f x)).
-Check term1_3.
+Check apply_with_derived.
 
-Definition term1_4 : (A->B)->((A->B)->C)->C :=
+Definition apply_to_function : (A->B)->((A->B)->C)->C :=
   fun (f:A->B)(g:(A->B)->C) => (g f).
-Check term1_4.
+Check apply_to_function.
 
 End InhabitingSimpleTypes.
 
@@ -33,22 +33,22 @@ End InhabitingSimpleTypes.
 Section TypingLambdaTerms.
 Variable A B C: Set.
 
-(*[x:A->B->C][y:A][z:B]((x y)z)*)
-Definition term2_1: (A->B->C)->A->B->C :=
+(* [x:A->B->C][y:A][z:B]((x y) z) *)
+Definition eta_binary: (A->B->C)->A->B->C :=
   fun (x:A->B->C)(y:A)(z:B) => (x y z).
-Check term2_1.
+Check eta_binary.
 
-Definition term2_2: (B->C)->(A->B)->A->C :=
+Definition compose_flipped: (B->C)->(A->B)->A->C :=
   fun (x:B->C)(y:A->B)(z:A) => (x (y z)).
-Check term2_2.
+Check compose_flipped.
 
-Definition term2_3: B->(A->B->C)->A->C :=
+Definition apply_with_fixed_second: B->(A->B->C)->A->C :=
   fun (z:B) => fun (x:A->B->C)(y:A) => (x y) z.
-Check term2_3.
+Check apply_with_fixed_second.
 
-Definition term2_4: A->A :=
+Definition id_by_application: A->A :=
   (fun (x:(A->A)) => x) (fun (y:A) => y).
-Check term2_4.
+Check id_by_application.
 
 End TypingLambdaTerms.
 
@@ -56,9 +56,9 @@ End TypingLambdaTerms.
 Section ApplyComposeTwice.
 Variable A B C: Set.
 
-Definition apply: (A->B)->A->B :=
+Definition apply_fn: (A->B)->A->B :=
   fun (f:A->B)(x:A) => f x.
-Check apply.
+Check apply_fn.
 
 Definition o: (A->B)->(B->C)->A->C :=
   fun (f:A->B)(g:B->C) => fun (x:A) => g (f x).
@@ -69,17 +69,17 @@ Definition twice: (A->A)->A->A :=
 Check twice.
 
 
-Definition applyGen: forall A B : Set, (A->B)->A->B :=
+Definition apply_fn_poly: forall A B : Set, (A->B)->A->B :=
   fun (A:Set)(B:Set)(f:A->B)(x:A) => f x.
-Check applyGen.
+Check apply_fn_poly.
 
-Definition oGen: forall A B C : Set, (A->B)->(B->C)->A->C :=
+Definition compose_poly: forall A B C : Set, (A->B)->(B->C)->A->C :=
   fun (A B C:Set)(f:A->B)(g:B->C) => fun (x:A) => g (f x).
-Check oGen.
+Check compose_poly.
 
-Definition twiceGen: forall A : Set, (A->A)->A->A :=
+Definition twice_poly: forall A : Set, (A->A)->A->A :=
   fun (A:Set)(f:A->A)(x:A) => f (f x).
-Check twiceGen.
+Check twice_poly.
 
 
 End ApplyComposeTwice.
@@ -90,21 +90,21 @@ Variable A: Set.
 
 Definition id := fun (x:A) => x.
 
-Theorem e4_1 : forall x:A, (o A A A id id) x = id x.
+Theorem id_compose_unfold : forall x:A, (o A A A id id) x = id x.
 Proof.
   unfold o.
   unfold id.
   reflexivity.
 Qed.
 
-Theorem e4_2 : forall x:A, (o A A A id id) x = id x.
+Theorem id_compose_simpl : forall x:A, (o A A A id id) x = id x.
 Proof.
   cbv delta.
   simpl.
   reflexivity.
 Qed.
 
-Theorem e4_3 : forall x:A, (o A A A id id) x = id x.
+Theorem id_compose_compute : forall x:A, (o A A A id id) x = id x.
 Proof.
   compute.
   reflexivity.
@@ -124,8 +124,8 @@ Definition opK (A B: Set) (x: A) (y: B) := x. (* forall A B : Set, A -> B -> A *
 Definition opS (A B C: Set) (f: A->B->C) (g: A->B) (x: A) := ((f x) (g x)). (* forall A B C : Set, (A -> B -> C) -> (A -> B) -> A -> C *)
 
 (* 5.2 *)
-(* Para formalizar el siguiente lema, determine los tipos ?1 ... ?8 adecuados *)
-Lemma e52 : forall A B : Set, opS A (B->A) A (opK A (B->A)) (opK A B) = opI A.
+(* to state the lemma below, work out suitable types for ?1 ... ?8 *)
+Lemma opS_opK_opK_is_opI : forall A B : Set, opS A (B->A) A (opK A (B->A)) (opK A B) = opI A.
 Proof.
   cbv delta beta.
   reflexivity.
@@ -137,17 +137,17 @@ End CombinatorsIKS.
 Section ChurchNumerals.
 Definition N := forall X : Set, X -> (X -> X) -> X.
 Definition Zero (X : Set) (o : X) (f : X -> X) := o.
-Definition Uno  (X : Set) (o : X) (f : X -> X) := f (Zero X o f).
+Definition One  (X : Set) (o : X) (f : X -> X) := f (Zero X o f).
 
 (* 6.1 *)
-Definition Dos  (X : Set) (o : X) (f : X -> X) := f (Uno X o f).
+Definition Two  (X : Set) (o : X) (f : X -> X) := f (One X o f).
 
 (* 6.2 *)
 Definition Succ: N -> N :=
   fun (n : N) (X : Set) (o : X) (f : X -> X) => f (n X o f).
 Check Succ.
 
-Lemma succUno : Succ Uno = Dos.
+Lemma succ_one_is_two : Succ One = Two.
 Proof.
   cbv delta beta.
   reflexivity.
@@ -157,16 +157,16 @@ Qed.
 Definition Plus (n m : N) : N
                 := fun (X : Set) (o : X) (f : X -> X) => n X (m X o f) f.
 
-(* Lo cambíe porque ++ ya estaba definido *)
+(* renamed because ++ was already defined *)
 Infix "+++" := Plus (left associativity, at level 94).
 
-Lemma suma1: (Uno +++ Zero) = Uno.
+Lemma add_one_zero: (One +++ Zero) = One.
 Proof.
   compute.
   reflexivity.
 Qed.
 
-Lemma suma2: (Uno +++ Uno) = Dos.
+Lemma add_one_one: (One +++ One) = Two.
 Proof.
   compute.
   reflexivity.
@@ -180,13 +180,13 @@ Definition Prod (n m : N) : N
 Infix "**" := Prod (left associativity, at level 94).
 
 (* 6.5 *)
-Lemma prod1 : (Uno ** Zero) = Zero.
+Lemma mul_one_zero : (One ** Zero) = Zero.
 Proof.
   compute.
   reflexivity.
 Qed.
 
-Lemma prod2: (Uno ** Dos) = Dos.
+Lemma mul_one_two: (One ** Two) = Two.
 Proof.
   compute.
   reflexivity.
@@ -210,7 +210,7 @@ Definition If: Bool->Bool->Bool->Bool :=
 Definition Not (b: Bool): Bool
   := fun (X: Set) (x y: X) => b X y x.
 
-Lemma CorrecNot : (Not t) = f /\ (Not f) = t.
+Lemma Not_correct : (Not t) = f /\ (Not f) = t.
 Proof.
   compute.
   split; reflexivity.
@@ -226,7 +226,7 @@ Definition And': Bool->Bool->Bool := (* ~a \/ ~b *)
 (* 7.5 *)
 Infix "&" := And (left associativity, at level 94).
 
-Lemma CorrecAnd : (t & t) = t /\ (f & t) = f /\ (t & f) = f.
+Lemma And_correct : (t & t) = t /\ (f & t) = f /\ (t & f) = f.
 Proof.
   repeat split. (* ??? *)
 Qed.

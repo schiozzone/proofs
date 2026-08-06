@@ -6,13 +6,13 @@ Check classic.
 Section Translation.
 
 (* Database normalisation and redundancy *)
-(* Definiciones *)
+(* Atoms *)
 Variable NM RED CONS UTIL : Prop.
 
 Hypothesis H1 : ~NM \/ ~RED.
 Hypothesis H2 : CONS \/ ~UTIL.
 
-Theorem ej9 : (NM /\ UTIL) -> (CONS /\ ~RED).
+Theorem database_consistent : (NM /\ UTIL) -> (CONS /\ ~RED).
 Proof.
 intro P.
 split.
@@ -28,21 +28,21 @@ Qed.
 
 (* The same results discharged automatically *)
 Variables A B:Prop.
-Theorem e101: A->B->A.
+Theorem imp_const_auto: A->B->A.
 Proof.
 tauto.
 Qed.
 
-Theorem e102: A\/B <-> B\/A.
+Theorem or_swap_auto: A\/B <-> B\/A.
 Proof.
 tauto.
 Qed.
 (* The Scottish club: an inconsistent rule set *)
-Variable E:Prop. (* Es escocés *)
-Variable R:Prop. (* Medias rojas *)
-Variable K:Prop. (* Usa kilt *)
-Variable C:Prop. (* Está casado *)
-Variable D:Prop. (* Sale los domingos *)
+Variable E:Prop. (* is a Scot *)
+Variable R:Prop. (* wears red socks *)
+Variable K:Prop. (* wears a kilt *)
+Variable C:Prop. (* is married *)
+Variable D:Prop. (* goes out on Sundays *)
 
 Hypothesis R1: ~E -> R.
 Hypothesis R2: K \/ ~R.
@@ -51,7 +51,7 @@ Hypothesis R4: D <-> E.
 Hypothesis R5: K -> (E /\ C).
 Hypothesis R6: E -> K.
 
-Theorem e111: False.
+Theorem scottish_club_absurd: False.
 Proof.
 elim R2.
 (* K *)
@@ -74,35 +74,35 @@ elim R5. intros. assumption.
 apply R6. assumption.
 Qed.
 
-Theorem e112: False.
+Theorem scottish_club_absurd_auto: False.
 Proof.
 tauto.
 Qed.
 
 (* Differential diagnosis *)
-(* Definiciones *)
-Variable PF:Prop. (* el paciente tiene fiebre *)
-Variable PA:Prop. (* el paciente tiene piel amarillenta *)
-Variable PH:Prop. (* el paciente tiene hepatitis *)
-Variable PR:Prop. (* el paciente tiene rubeola *)
+(* Atoms *)
+Variable PF:Prop. (* the patient has a fever *)
+Variable PA:Prop. (* the patient has yellowish skin *)
+Variable PH:Prop. (* the patient has hepatitis *)
+Variable PR:Prop. (* the patient has rubella *)
 
-Hypothesis Regla1: (PF \/ PA) -> (PH \/ PR).
-Hypothesis Regla2: ~PR \/ PF.
-Hypothesis Regla3: (PH /\ ~PR) -> PA.
+Hypothesis Rule1: (PF \/ PA) -> (PH \/ PR).
+Hypothesis Rule2: ~PR \/ PF.
+Hypothesis Rule3: (PH /\ ~PR) -> PA.
 
-Theorem ej12: (~PA /\ PF) -> PR.
+Theorem diagnosis_rubella: (~PA /\ PF) -> PR.
 Proof.
 intro P. elim P. intros Q S.
-apply e51 in Regla3. (* Contrarreciproco *)
-elim Regla1.
+apply contraposition in Rule3. (* contraposition *)
+elim Rule1.
 intro T. 
-unfold not in Regla3.
+unfold not in Rule3.
 
 elim (classic PR).
 intro. assumption.
 intro U.
 cut (PH /\ ~PR). intro V.
-elim (Regla3 V).
+elim (Rule3 V).
 split; assumption.
 intro. assumption.
 left. assumption.
@@ -115,11 +115,11 @@ Section ZooPuzzle.
 Variables Q N H V TL : Prop.
 
 (*
-   Q  ---> Es cuadrupedo
-   N  ---> Nada
-   H  ---> Es herbivoro
-   V  ---> Vuela
-   TL ---> Toma Leche
+   Q  ---> is a quadruped
+   N  ---> swims
+   H  ---> is herbivorous
+   V  ---> flies
+   TL ---> drinks milk
 *)
 
 Hypothesis R1 : Q -> ~N.
@@ -129,7 +129,7 @@ Hypothesis R4 : V \/ ~TL.
 Hypothesis R5 : V -> H /\ Q.
 Hypothesis R6 : N <-> H.
 
-Lemma L2 : False.
+Lemma zoo_rules_absurd : False.
 Proof.
 elim R4; intro I.
 (* V *)

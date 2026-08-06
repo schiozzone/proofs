@@ -3,27 +3,27 @@ Require Export Arith.
 
 Section ListRemoval.
 
-Fixpoint eliminar (z:nat) (l:list nat) {struct l} : list nat :=
+Fixpoint remove_first (z:nat) (l:list nat) {struct l} : list nat :=
 match l with
 | nil => nil
 | cons x t => match (Nat.eqb z x) with
   | true => t
-  | false => cons x (eliminar z t)
+  | false => cons x (remove_first z t)
   end
 end.
 
 
-Fixpoint pertenece (z:nat) (l:list nat) {struct l} : bool :=
+Fixpoint member (z:nat) (l:list nat) {struct l} : bool :=
 match l with
 | nil => false
 | cons x t => match (Nat.eqb z x) with
   | true => true
-  | false => pertenece z t
+  | false => member z t
   end
 end.
 
 
-Lemma L1_1: forall (A:Set) (l:list A) (x:A), l <> x::l.
+Lemma cons_neq_self: forall (A:Set) (l:list A) (x:A), l <> x::l.
 Proof.
 intros A l x.
 induction l.
@@ -34,15 +34,15 @@ contradiction.
 Qed.
 
 
-Lemma L1_2: forall (l:list nat) (x:nat), 
-  pertenece x l = true -> eliminar x l <> l.
+Lemma remove_first_changes: forall (l:list nat) (x:nat), 
+  member x l = true -> remove_first x l <> l.
 Proof.
 intros l x H.
 induction l.
 - inversion H.
 - simpl.
   case_eq (x =? a); intro BEQ.
-  { apply L1_1. }
+  { apply cons_neq_self. }
   intro I.
   inversion I.
   revert H1.
