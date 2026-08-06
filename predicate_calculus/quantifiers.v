@@ -1,6 +1,6 @@
-(* Practico 2 *)
+Require Import Classical.
 
-Section Ejercicio1.
+Section ForallBasics.
 
 
 Variable U  : Set.
@@ -34,11 +34,11 @@ apply I.
 Qed.
 
 
-End Ejercicio1.
+End ForallBasics.
 
 
 
-Section Ejercicio2.
+Section ForallWithConnectives.
 
 Variable U  : Set.
 Variable A B: U -> Prop.
@@ -98,11 +98,11 @@ apply J. apply I.
 Qed.
 
 
-End Ejercicio2.
+End ForallWithConnectives.
 
 
 
-Section Ejercicio3.
+Section RelationProperties.
 
 Variable U   : Set.
 Variable A B : U -> Prop.
@@ -158,11 +158,11 @@ apply I.
 apply I.
 Qed.
 
-End Ejercicio3.
+End RelationProperties.
 
 
 
-Section Ejercicio4.
+Section ExistentialQuantifier.
 
 Variable U : Set.
 Variable A B : U->Prop.
@@ -239,11 +239,11 @@ Qed.
 
 
 
-End Ejercicio4.
+End ExistentialQuantifier.
 
 
 
-Section Ejercicio5.
+Section AbstractNaturals.
 
 Variable nat      : Set.
 Variable S        : nat -> nat.
@@ -295,11 +295,11 @@ apply I.
 apply J.
 Qed.
 
-End Ejercicio5.
+End AbstractNaturals.
 
 
 
-Section Ejercicio6.
+Section OrderedNaturals.
 
 Variable nat : Set.
 Variable S   : nat -> nat.
@@ -336,11 +336,11 @@ apply monoticity.
 apply le_n.
 Qed.
 
-End Ejercicio6.
+End OrderedNaturals.
 
 
 
-Section Ejercicio7.
+Section TacticalProofs.
 
 Variable U   : Set.
 Variable A B : U -> Prop.
@@ -361,10 +361,10 @@ Proof.
 intros H x; elim H; intro I; [left | right]; apply I.
 Qed.
 
-End Ejercicio7.
+End TacticalProofs.
 
 
-Section Ejercicio8.
+Section InhabitationAndQuantifiers.
 
 Variables U : Set.
 Variables T V : U -> Prop.
@@ -412,13 +412,12 @@ elim I; intro L; [left | right]; exists a; apply L.
 apply H.
 Qed.
 
-End Ejercicio8.
+End InhabitationAndQuantifiers.
 
 
 
 
-Section Ejercicio9.
-Require Import Classical.
+Section ClassicalQuantifierDuality.
 Variables U : Set.
 Variables A : U -> Prop.
 
@@ -445,171 +444,23 @@ apply not_ex_not_forall.
 apply I.
 Qed.
 
-End Ejercicio9.
+End ClassicalQuantifierDuality.
 
+Section QuantifierAlternation.
 
+Variable C : Set.
+Variables T U : C -> C -> Prop.
 
-Section Ejercicio10.
-
-Variable nat : Set.
-Variable  O  : nat.
-Variable  S  : nat -> nat.
-
-Axiom disc   : forall n:nat, ~O=(S n).
-Axiom inj    : forall n m:nat, (S n)=(S m) -> n=m.
-Axiom allNat : forall n:nat, n = O \/ exists m: nat, S m = n.
-
-Variable sum prod : nat->nat->nat.
-
-Axiom sum0   : forall n :nat, (sum n O)=n.
-Axiom sumS   : forall n m :nat, (sum n (S m))=(S (sum n m)).
-Axiom prod0  : forall n :nat, (prod n O)=O.
-Axiom prodS  : forall n m :nat, (prod n (S m))=(sum n (prod n m)).
-
-Lemma L10_1: (sum (S O) (S O)) = (S (S O)).
+Lemma L3: (exists x1:C, forall x2:C, U x1 x2 -> ~T x1 x2) ->
+forall x3:C, exists x4:C, T x4 x3 -> ~U x4 x3.
 Proof.
-rewrite -> sumS.
-rewrite -> sum0.
-reflexivity.
-Qed.
-
-Lemma L10_2: forall n :nat, ~(O=n /\ (exists m :nat, n = (S m))).
-Proof.
-intro n.
-intro H.
+intros H x.
 elim H.
-intro I.
-rewrite <- I.
-intro J. elim J.
-exact disc.
+intros y I.
+exists y.
+cut (U y x -> ~ T y x); try apply I.
+intros J K L.
+absurd (T y x); try apply J; assumption.
 Qed.
 
-Lemma prod_neutro: forall n :nat, (prod n (S O)) = n.
-Proof.
-intro n.
-rewrite -> prodS.
-rewrite -> prod0.
-rewrite -> sum0.
-reflexivity.
-Qed.
-
-Lemma diff: forall n:nat, ~(S (S n))=(S O).
-Proof.
-intros n H.
-elim (disc n).
-symmetry.
-apply inj.
-apply H.
-Qed.
-
-Lemma L10_3: forall n: nat, exists m: nat, prod n (S m) = sum n n. 
-Proof.
-intro n.
-exists (S O).
-do 2 rewrite -> prodS.
-rewrite -> prod0.
-rewrite -> sum0.
-reflexivity.
-Qed.
-
-Lemma L10_4: forall m n: nat, n <> O -> sum m n <> O.  
-Proof.
-intros m n.
-intro H.
-elim (allNat n).
-intro I.
-absurd (n = O); assumption.
-intro J.
-elim J.
-intro x.
-intro K.
-rewrite <- K.
-rewrite -> sumS.
-(* GOAL: S (sum m x) ≠ O *)
-intro L.
-symmetry in L.
-elim (disc (sum m x)).
-apply L.
-Qed.
-
-Lemma L10_5: forall m n: nat, sum m n = O -> m = O /\ n = O.  
-Proof.
-intros m n H.
-split.
-(* m = 0 *)
-symmetry.
-rewrite <- H.
-elim (allNat n); intro I.
-(* (allNat n) goal 1 *)
-rewrite -> I.
-rewrite -> sum0.
-reflexivity.
-(* (allNat n) goal 2 *)
-absurd (sum m n = O).
-(* ~(sum m n = O) *)
-elim I. intros x J.
-apply L10_4.
-rewrite <- J.
-intro K.
-apply (disc x).
-rewrite -> K. reflexivity.
-(* (sum m n = O) *)
-apply H.
-(* n = 0 *)
-elim (allNat n); intro I.
-apply I.
-absurd (sum m n = O).
-(* ~(sum m n = O) *)
-elim I. intros x J.
-apply L10_4.
-rewrite <- J.
-intro K.
-apply (disc x).
-rewrite -> K. reflexivity.
-(* (sum m n = O) *)
-apply H.
-Qed.
-
-
-Lemma L10_6: forall m n: nat, prod m n = O -> m = O \/ n = O.  
-Proof.
-intros m n H.
-elim (allNat n); intro I.
-right. apply I.
-
-left. elim I. intros x J.
-elim (L10_5 m (prod m x)).
-intros K L. apply K.
-rewrite <- prodS.
-rewrite -> J.
-apply H.
-Qed.
-
-End Ejercicio10.
-
-
-
-Section Ejercicio11.
-
-
-Variable le : nat->nat->Prop.
-Axiom leinv: forall n m:nat, (le n m) -> n=O \/
-      (exists p:nat, (exists q:nat, n=(S p)/\ m=(S q) /\ (le p q))).
-
-Lemma notle_s_o: forall n:nat, ~(le (S n) O).
-Proof.
-intros n H.
-elim (leinv (S n) O).
-intro I.
-cut (O = S n).
-exact (disc nat O S n). (* Tengo que volver a especificar nat, O y S por estar fuera de la seccion *)
-symmetry. apply I.
-intro I. elim I. intro x.
-intro J. elim J. intro y.
-intro K. elim K. intros K1 K2. elim K2. intros K3 K4.
-apply (disc nat O S y).
-apply K3.
-apply H.
-Qed.
-
-End Ejercicio11.
+End QuantifierAlternation.

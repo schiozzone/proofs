@@ -1,103 +1,7 @@
-(* Parcial *)
-
-Require Export List.
-
-Require Import Lia.
-
 Require Export Arith.
-Print beq_nat.
-
-
-Section Problema1.
-
-Fixpoint eliminar (z:nat) (l:list nat) {struct l} : list nat :=
-match l with
-| nil => nil
-| cons x t => match (beq_nat z x) with
-  | true => t
-  | false => cons x (eliminar z t)
-  end
-end.
-
-
-Fixpoint pertenece (z:nat) (l:list nat) {struct l} : bool :=
-match l with
-| nil => false
-| cons x t => match (beq_nat z x) with
-  | true => true
-  | false => pertenece z t
-  end
-end.
-
-
-Lemma L1_1: forall (A:Set) (l:list A) (x:A), l <> x::l.
-Proof.
-intros A l x.
-induction l.
-discriminate.
-intro H.
-inversion H.
-contradiction.
-Qed.
-
-
-Lemma L1_2: forall (l:list nat) (x:nat), 
-  pertenece x l = true -> eliminar x l <> l.
-Proof.
-intros l x H.
-induction l.
-- inversion H.
-- simpl.
-  case_eq (x =? a); intro BEQ.
-  { apply L1_1. }
-  intro I.
-  inversion I.
-  revert H1.
-  apply IHl.
-  inversion H.
-  rewrite BEQ.
-  reflexivity.
-Qed.
-
-
-End Problema1.
-
-Require Import Bool.
-Require Import Coq.extraction.ExtrHaskellBasic.
-
-Section Problema2.
-
-Inductive distintas (A:Set) : list A -> list A -> Prop :=
-  dis_nil: distintas A nil nil
-| dis_cons: forall x y:A, forall l r:list A, x <> y -> distintas A l r ->
-    distintas A (cons x l) (cons y r).
-
-Hint Constructors distintas.
-
-
-Lemma L2: forall (l1:list bool), 
-  { l2: list bool | distintas bool l1 l2 }.
-Proof.
-intro l.
-induction l.
-exists nil.
-auto.
-destruct IHl as [r].
-destruct a.
-exists (false :: r).
-apply dis_cons; apply diff_true_false || auto.
-exists (true :: r).
-apply dis_cons; apply diff_false_true || auto.
-Qed.
-
-End Problema2.
-
-(*Extraction Language Haskell.*)
-(*Extraction "bool_flip" L2.*)
-
 Require Import Coq.Bool.BoolEq.
 
-Section Problema3.
+Section AssignmentLanguage.
  
 Definition Var := nat.
 Definition Valor := nat.
@@ -147,9 +51,9 @@ Qed.
 Lemma L3_aux_2: forall v1 v2:Var, v1 <> v2 -> v1 =? v2 = false.
 Proof.
 intros v1 v2 INEQ;
-symmetry; apply (not_eq_false_beq nat beq_nat); auto;
+symmetry; apply (not_eq_false_beq nat Nat.eqb); auto;
 induction x; induction y; intro; auto;
-unfold beq_nat in H; inversion H.
+unfold Nat.eqb in H; inversion H.
 Qed.
 
 Lemma L3_2: forall (m1 m2 m3:Memoria)(v1 v2:Var) (val:Valor) (I1 I2:Instr),
@@ -175,4 +79,4 @@ intro V1_EQ. rewrite V1_EQ.
 auto.
 Qed.
  
-End Problema3.
+End AssignmentLanguage.
