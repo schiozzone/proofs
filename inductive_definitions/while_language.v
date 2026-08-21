@@ -1,4 +1,4 @@
-From CFPTT.inductive_definitions Require Import boolean_expressions.
+From proofs.inductive_definitions Require Import boolean_expressions.
 
 Require Import Coq.Init.Nat.
 Require Import Setoid.

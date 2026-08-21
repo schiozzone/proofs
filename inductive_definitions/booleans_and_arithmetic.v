@@ -1,4 +1,4 @@
-From CFPTT.inductive_definitions Require Import types.
+From proofs.inductive_definitions Require Import types.
 
 Require Import Coq.Bool.Bool. (*Check diff_false_true .*)
 

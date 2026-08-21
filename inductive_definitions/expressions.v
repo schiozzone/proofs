@@ -1,4 +1,4 @@
-From CFPTT.inductive_definitions Require Import booleans_and_arithmetic.
+From proofs.inductive_definitions Require Import booleans_and_arithmetic.
 
 Section ArithmeticExpressions.
 

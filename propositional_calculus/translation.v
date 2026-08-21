@@ -1,4 +1,4 @@
-From CFPTT.propositional_calculus Require Import constructive.
+From proofs.propositional_calculus Require Import constructive.
 
 Require Import Classical.
 Check classic.

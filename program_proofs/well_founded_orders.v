@@ -1,4 +1,4 @@
-From CFPTT.program_proofs Require Import specifications_and_extraction.
+From proofs.program_proofs Require Import specifications_and_extraction.
 
 Require Import Coq.Arith.Wf_nat.
 Require Import Coq.Wellfounded.Inverse_Image.

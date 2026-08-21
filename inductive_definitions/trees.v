@@ -1,6 +1,6 @@
-From CFPTT.inductive_definitions Require Import types.
-From CFPTT.inductive_definitions Require Import booleans_and_arithmetic.
-From CFPTT.inductive_definitions Require Import lists.
+From proofs.inductive_definitions Require Import types.
+From proofs.inductive_definitions Require Import booleans_and_arithmetic.
+From proofs.inductive_definitions Require Import lists.
 
 Require Import Coq.Bool.Bool. (*Check diff_false_true.*)
 

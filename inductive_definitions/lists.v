@@ -1,5 +1,5 @@
-From CFPTT.inductive_definitions Require Import types.
-From CFPTT.inductive_definitions Require Import booleans_and_arithmetic.
+From proofs.inductive_definitions Require Import types.
+From proofs.inductive_definitions Require Import booleans_and_arithmetic.
 
 Section ListFunctions.
 
