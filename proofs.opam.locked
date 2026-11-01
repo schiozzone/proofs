@@ -1,0 +1,67 @@
+opam-version: "2.0"
+name: "proofs"
+version: "dev"
+synopsis: "Collection of Rocq proofs I've written over the years"
+depends: [
+  "arch-x86_64" {= "1"}
+  "base" {= "v0.17.3" & with-dev-setup}
+  "base-bigarray" {= "base"}
+  "base-domains" {= "base"}
+  "base-effects" {= "base"}
+  "base-nnp" {= "base"}
+  "base-threads" {= "base"}
+  "base-unix" {= "base"}
+  "conf-gmp" {= "5"}
+  "conf-mingw-w64-gcc-x86_64" {= "1"}
+  "conf-mingw-w64-gmp-x86_64" {= "1"}
+  "conf-pkg-config" {= "5"}
+  "cppo" {= "1.8.0"}
+  "csexp" {= "1.5.2" & with-dev-setup}
+  "dune" {= "3.24.2"}
+  "dune-configurator" {= "3.24.2" & with-dev-setup}
+  "flexdll" {= "0.44"}
+  "host-arch-x86_64" {= "1"}
+  "host-system-mingw" {= "1"}
+  "jsonrpc" {= "1.27.0" & with-dev-setup}
+  "lsp" {= "1.27.0" & with-dev-setup}
+  "memprof-limits" {= "0.3.0"}
+  "mingw-w64-shims" {= "1.0.1"}
+  "num" {= "1.6" & with-dev-setup}
+  "ocaml" {= "5.4.1"}
+  "ocaml-base-compiler" {= "5.4.1"}
+  "ocaml-compiler" {= "5.4.1"}
+  "ocaml-compiler-libs" {= "v0.17.0" & with-dev-setup}
+  "ocaml-config" {= "3"}
+  "ocaml-env-mingw64" {= "1"}
+  "ocaml-options-vanilla" {= "1"}
+  "ocaml_intrinsics_kernel" {= "v0.17.3" & with-dev-setup}
+  "ocamlbuild" {= "0.16.1" & with-dev-setup}
+  "ocamlfind" {= "1.9.8"}
+  "octavius" {= "1.2.2" & with-dev-setup}
+  "parsexp" {= "v0.17.0" & with-dev-setup}
+  "ppx_blob" {= "0.9.0" & with-dev-setup}
+  "ppx_derivers" {= "1.2.1" & with-dev-setup}
+  "ppx_deriving" {= "6.2.0" & with-dev-setup}
+  "ppx_import" {= "1.12.0" & with-dev-setup}
+  "ppx_js_style" {= "v0.17.1" & with-dev-setup}
+  "ppx_optcomp" {= "v0.17.1" & with-dev-setup}
+  "ppx_sexp_conv" {= "v0.17.1" & with-dev-setup}
+  "ppx_yojson_conv" {= "v0.17.1" & with-dev-setup}
+  "ppx_yojson_conv_lib" {= "v0.17.0" & with-dev-setup}
+  "ppxlib" {= "0.39.0" & with-dev-setup}
+  "ppxlib_jane" {= "v0.17.4" & with-dev-setup}
+  "result" {= "1.5" & with-dev-setup}
+  "rocq-core" {= "9.3.0"}
+  "rocq-runtime" {= "9.3.0"}
+  "rocq-stdlib" {= "9.2.0"}
+  "sel" {= "0.8.0" & with-dev-setup}
+  "sexplib" {= "v0.17.0" & with-dev-setup}
+  "sexplib0" {= "v0.17.0" & with-dev-setup}
+  "stdio" {= "v0.17.0" & with-dev-setup}
+  "system-mingw" {= "1"}
+  "topkg" {= "1.1.1" & with-dev-setup}
+  "uutf" {= "1.0.4" & with-dev-setup}
+  "vsrocq-language-server" {= "2.5.1" & with-dev-setup}
+  "yojson" {= "3.0.0" & with-dev-setup}
+  "zarith" {= "1.14"}
+]

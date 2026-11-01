@@ -4,6 +4,9 @@ Check classic.
 Section ClassicalLogic.
 Variables A B C : Prop.
 
+(* Classical Propositional Calculus *)
+(* To be able to work with Classical Logic we need to add some axiom like A \/ ~A. First we will write it as an antecedent for each theorem, then we'll prove the same theorem using classic the standard library. The proofs here will use the cut and exact tactics. *)
+
 (* Double negation elimination, from excluded middle *)
 Theorem nn_elim_from_em: A \/ ~A -> ~~A->A.
 Proof.
@@ -52,6 +55,9 @@ intro R.
 left.
 assumption.
 Qed.
+
+(* Here we prove the same theorems using classic: *)
+(* forall P : Prop, P \/ ~ P *)
 (* Double negation elimination, via the classic axiom *)
 Theorem nn_elim: forall A:Prop, ~~A->A.
 Proof.
@@ -92,6 +98,7 @@ End ClassicalLogic.
 Section ExcludedMiddleDisjunction.
 Variables P R : Prop.
 
+(* Same as imp_total, stated for two arbitrary variables. *)
 Lemma em_disjunction :  (P -> R) \/ (R -> P).
 Proof.
 elim (classic P);

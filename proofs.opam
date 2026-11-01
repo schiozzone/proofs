@@ -1,0 +1,8 @@
+opam-version: "2.0"
+name: "proofs"
+synopsis: "Collection of Rocq proofs I've written over the years"
+depends: [
+    "rocq-core" {>= "9.1"}
+    "rocq-stdlib"
+    "vsrocq-language-server" {with-dev-setup}
+]

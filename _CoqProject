@@ -1,4 +1,8 @@
--Q . proofs
+-R propositional_calculus proofs.propositional_calculus
+-R predicate_calculus proofs.predicate_calculus
+-R calculus_of_constructions proofs.calculus_of_constructions
+-R inductive_definitions proofs.inductive_definitions
+-R program_proofs proofs.program_proofs
 
 propositional_calculus/minimal_logic.v
 propositional_calculus/constructive.v

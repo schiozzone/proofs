@@ -1,6 +1,10 @@
 Section ConstructiveLogic.
 Variables A B C : Prop.
 
+(* Constructive Propositional Calculus *)
+(* Here we use the full set of connectives from propositional logic, unlike in Minimal Logic. The proofs use the split, left, right, absurd, elim and unfold tactics. *)
+(* Note that ~A unfolds (not) to A -> False and A <-> B unfolds (iff) to (A -> B) /\ (B -> A) *)
+
 (* Double negation introduction *)
 Theorem nn_intro: A -> ~~A.
 Proof.
@@ -20,6 +24,7 @@ assumption.
 Qed.
 
 (* Uncurrying *)
+(* See Haskell's uncurry :: (a -> b -> c) -> (a, b) -> c *)
 Theorem and_uncurry: (A->B->C) -> (A/\B->C).
 Proof.
 intros P R.
@@ -72,7 +77,8 @@ intro P.
 elim P.
 Qed.
 
-(* Contraposition -- reused by the translation module *)
+(* Contraposition *)
+(* Do not rename - reused by the translation module *)
 Theorem contraposition: (A->B)-> ~B-> ~A.
 Proof.
 unfold not.
@@ -93,6 +99,7 @@ apply R.
 assumption.
 Qed.
 
+(* The next two follow from De Morgan when you replace A->B with ~A\/B, but they will be proven without it. *)
 (* Contraposition in conjunctive form *)
 Theorem contraposition_and: (A->B)-> ~(A/\~B).
 Proof.
@@ -120,6 +127,7 @@ assumption.
 Qed.
 
 (* A negation and its double negation are jointly absurd *)
+(* This is non_contradiction with an extra set of negations, but because we are not using classical we cannot eliminate the double negation. *)
 Theorem neg_and_nn_absurd: (~A /\ ~~A) -> False.
 Proof.
 intro P.
@@ -133,6 +141,7 @@ exact R.
 Qed.
 
 (* Disjunction entails the negation of both negations *)
+(* One direction of De Morgan *)
 Theorem or_not_and_not: (A\/B) -> ~(~A/\~B).
 Proof.
 intros P Q.

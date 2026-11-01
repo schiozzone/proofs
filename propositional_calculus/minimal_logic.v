@@ -1,6 +1,10 @@
 Section MinimalLogic.
 Variables A B C : Prop.
 
+(* Minimal Logic *)
+(* This file will only use intro(s), apply and assumption tactics in its proofs. The theorems only use implication. *)
+
+(* Combinators from SKI calculus *)
 (* Identity: the I combinator *)
 Theorem imp_id: A->A.
 Proof.
